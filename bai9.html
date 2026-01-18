@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let array=[];
+    let choice=0;
+    do{
+      choice=+prompt(
+        `================== MENU ===================
+        1.Nhập số phần tử cần nhập và giá trị các phần tử
+        2.In ra giá trị các phần tử đang quản lý
+        3.In ra giá trị các phần tử chẵn và tính tổng
+        4.In ra giá trị lớn nhất và nhỏ nhất trong mảng
+        5.In ra các phần tử là số nguyên tố trong mảng và tính tổng
+        6.Nhập vào một số và thống kê trong mảng có bao nhiêu phần tử đó
+        7.Thêm một phần từ vào vị trí chỉ định
+        8.Thoát
+ 	      ============================================
+
+  	Lựa chọn của bạn: `
+      );
+      switch(choice){
+        case 1:
+        let length=+prompt("Nhập số phần tử của mảng: ");
+        if (length<=0){
+          alert("Số phần tử không hợp lệ"); 
+        for(let i=0;i<length;i++){
+          array[i]=+prompt("Nhập số thứ "+(i+1)+": ");
+        }
+        }
+          break;
+        case 2:
+          alert("Các phần tử trong mảng là: "+array);
+          break;
+        case 3:
+          let sumEven = 0;
+          for (let i = 0; i < array.length; i++) {
+            if (array[i] % 2 === 0) {
+              sumEven += array[i];
+            }
+          }
+          alert("Tổng các phần tử chẵn là: " + sumEven);
+          break;
+        case 4:
+          let max=array[0];
+          let min=array[0];
+          for(let i=1;i<array.length;i++){
+            if(array[i]>max){
+              max=array[i];
+            }
+            if(array[i]<min){
+              min=array[i];
+            }
+          }
+          alert("Giá trị lớn nhất là: "+max+"\n"+"Giá trị nhỏ nhất là: "+min);
+          break;
+        case 5:
+          let sumPrime = 0;
+          let primes = [];
+          for (let i = 0; i < array.length; i++) {
+            let num = array[i];
+            if (num > 1) {
+              let isPrime = true;
+              for (let j = 2; j <= Math.sqrt(num); j++) {
+                if (num % j === 0) {
+                  isPrime = false;
+                  break;
+                }
+              }
+              if (isPrime) {
+                primes.push(num);
+                sumPrime += num;
+              }
+            }
+          }
+          alert("Các phần tử nguyên tố trong mảng là: " + primes + "\n" + "Tổng các phần tử nguyên tố là: " + sumPrime);
+          break;
+        case 6:
+          let target=+prompt("Nhập số cần thống kê: ");
+          let count=0;
+          for(let i=0;i<array.length;i++){
+            if(array[i]===target){
+              count++;
+            }
+          }
+          alert("Số "+target+" xuất hiện "+count+" lần trong mảng.");
+          break;
+        case 7:
+          let value=+prompt("Nhập giá trị phần tử cần thêm: ");
+          let position=+prompt("Nhập vị trí cần thêm (bắt đầu từ 0): ");
+          if(position<0 || position>array.length){
+            alert("Vị trí không hợp lệ!");
+          } else {
+            array.splice(position, 0, value);
+            alert("Thêm thành công! Mảng sau khi thêm: " + array);
+          }
+          break;
+        case 8:
+          alert("Thoát chương trình");
+          break;
+        default:
+          alert("Lựa chọn không hợp lệ, vui lòng chọn lại!");
+      }
+    }while(choice!=8);
+  </script>
+</body>
+</html>

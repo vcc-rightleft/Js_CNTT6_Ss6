@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let elm=+prompt("Nhập số phần tử của mảng: ");
+    if (elm<=0){
+      alert("Số phần tử không hợp lệ");
+    }
+    let number=[];
+    let cout=0;
+    for(let i=0;i<elm;i++){
+      number[i]=+prompt("Nhập số thứ "+(i+1)+": ");
+    }
+    for(let i=0;i<elm;i++){
+      if(number[i]<0){
+        cout++;
+      }
+    }
+    alert("Số phần tử âm trong mảng là: "+cout);
+  </script>
+</body>
+</html>

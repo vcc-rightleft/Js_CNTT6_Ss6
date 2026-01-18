@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let elm=prompt("Nhập số phần tử của mảng: ");
+    if (elm<=0){
+      alert("Số phần tử không hợp lệ");
+    }
+    let number=[];
+    for(let i=0;i<elm;i++){
+      number[i]=prompt("Nhập số thứ "+(i+1)+": ");
+    }
+    for(let i=0;i<elm;i++){
+      if(!isNaN(number[i])){
+        document.write(number[i]+" ");
+      }
+    }
+  </script>
+</body>
+</html>
